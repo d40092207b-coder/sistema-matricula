@@ -394,14 +394,20 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             });
+            // Aquí capturamos el error real del backend
+            const result = await res.json(); 
+            
             if(res.ok) {
                 showToast('Sección creada exitosamente');
                 document.getElementById('c_grado').value = '';
                 document.getElementById('c_seccion').value = '';
-            } else { showToast('Error al crear la sección', 'err'); }
-        } catch (error) { showToast('Error de conexión', 'err'); }
+            } else { 
+                showToast(result.error || 'Error al crear la sección', 'err'); 
+            }
+        } catch (error) { 
+            showToast('Error de conexión', 'err'); 
+        }
     }
-
     // Inicializar
     document.addEventListener('DOMContentLoaded', () => {
         cargarVacantes();

@@ -30,6 +30,7 @@ app.get('/', (req, res) => {
 app.use('/api/vacantes', require('./routes/vacantes'));
 app.use('/api/matriculas', require('./routes/matriculas'));
 app.use('/api/solicitudes', require('./routes/solicitudes'));
+app.use('/api/configuracion', require('./routes/configuracion'));
 
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
