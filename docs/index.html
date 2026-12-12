@@ -5,218 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SIGEM · Sistema de Gestión de Matrícula</title>
 <style>
-    /* ==================== VARIABLES Y ESTILOS BASE ==================== */
-    :root{
-        --navy:#0b1f3a; --navy-light:#153055; --primary:#1e40af; --primary-hover:#1d4ed8;
-        --accent:#0ea5e9; --gold:#d4a24c; --bg:#f1f5f9; --card:#ffffff;
-        --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
-        --success:#059669; --success-bg:#d1fae5; --danger:#dc2626; --danger-bg:#fee2e2;
-        --warning:#d97706; --warning-bg:#fef3c7;
-        --shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
-        --shadow-lg:0 10px 30px rgba(15,23,42,.12);
-    }
+    :root{--navy:#0b1f3a;--navy-light:#153055;--primary:#1e40af;--primary-hover:#1d4ed8;--accent:#0ea5e9;--gold:#d4a24c;--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--success:#059669;--success-bg:#d1fae5;--danger:#dc2626;--danger-bg:#fee2e2;--warning:#d97706;--warning-bg:#fef3c7;--shadow:0 1px 3px rgba(15,23,42,.06);--shadow-lg:0 10px 30px rgba(15,23,42,.12);}
     *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
-    body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    
-    /* SIDEBAR */
+    body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;font-size:14px;line-height:1.5}
     .sidebar{width:260px;background:var(--navy);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:10}
     .brand{display:flex;align-items:center;gap:.75rem;padding:1.5rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.08)}
-    .brand-logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#b8863b);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:1.1rem}
-    .brand-text h1{font-size:.95rem;font-weight:700;line-height:1.2}.brand-text p{font-size:.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-top:.15rem}
+    .brand-logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#b8863b);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:1.1rem;overflow:hidden}
+    .brand-logo img{width:100%;height:100%;object-fit:cover}
+    .brand-text h1{font-size:.9rem;font-weight:700;line-height:1.2}.brand-text p{font-size:.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-top:.15rem}
     .nav{padding:1rem .75rem;flex:1;overflow-y:auto}.nav-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:#64748b;padding:.75rem .75rem .5rem;font-weight:600}
     .nav-item{display:flex;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:8px;color:#cbd5e1;font-weight:500;cursor:pointer;transition:.15s;margin-bottom:.15rem;font-size:.88rem}
-    .nav-item:hover{background:var(--navy-light);color:#fff}.nav-item.active{background:linear-gradient(90deg,var(--primary),#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+    .nav-item:hover{background:var(--navy-light);color:#fff}.nav-item.active{background:linear-gradient(90deg,var(--primary),#2563eb);color:#fff}
     .nav-item svg{width:18px;height:18px;flex-shrink:0}.sidebar-footer{padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.08);font-size:.72rem;color:#64748b}
-    
-    /* MAIN */
     .main{margin-left:260px;flex:1;display:flex;flex-direction:column;min-height:100vh}
     .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
     .topbar-title{font-size:1.15rem;font-weight:700;color:var(--navy)}.topbar-title small{display:block;font-size:.75rem;color:var(--muted);font-weight:400;margin-top:.1rem}
     .topbar-user{display:flex;align-items:center;gap:.75rem}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
-    .user-info small{display:block;font-size:.7rem;color:var(--muted)}.user-info strong{font-size:.85rem;color:var(--text)}
     .content{padding:2rem;flex:1;max-width:1400px;width:100%;margin:0 auto}.view{display:none;animation:fadeIn .25s ease}.view.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    
-    /* COMPONENTES */
-    .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
-    .page-header h2{font-size:1.5rem;color:var(--navy);font-weight:700;letter-spacing:-.3px}.page-header p{color:var(--muted);font-size:.88rem;margin-top:.25rem}
+    .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}.page-header h2{font-size:1.5rem;color:var(--navy);font-weight:700}.page-header p{color:var(--muted);font-size:.88rem;margin-top:.25rem}
     .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:1.5rem;overflow:hidden}
-    .panel-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.panel-header h3{font-size:1rem;font-weight:700;color:var(--navy)}.panel-header p{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+    .panel-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border)}.panel-header h3{font-size:1rem;font-weight:700;color:var(--navy)}
     .panel-body{padding:1.25rem}.table-wrap{overflow-x:auto}
-    
-    /* TABLAS */
-    table{width:100%;border-collapse:collapse;font-size:.86rem}
-    thead th{background:#f8fafc;text-align:left;padding:.7rem 1rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
-    tbody td{padding:.75rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}tbody tr:hover{background:#f8fafc}tbody tr:last-child td{border-bottom:none}
-    
-    /* BADGES Y BOTONES */
-    .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:99px;font-size:.72rem;font-weight:600}.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-    .badge-success{background:var(--success-bg);color:var(--success)}.badge-danger{background:var(--danger-bg);color:var(--danger)}.badge-warning{background:var(--warning-bg);color:var(--warning)}.badge-info{background:#e0f2fe;color:#0369a1}
-    .btn{display:inline-flex;align-items:center;gap:.4rem;justify-content:center;padding:.6rem 1.1rem;border-radius:8px;font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}
-    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(30,64,175,.25)}.btn-primary:hover{background:var(--primary-hover)}
-    .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn-ghost:hover{background:#f1f5f9;color:var(--text)}
-    .btn-danger{background:var(--danger-bg);color:var(--danger)}.btn-danger:hover{background:#fecaca}
-    .btn-sm{padding:.35rem .7rem;font-size:.78rem}
-    
-    /* FORMULARIOS */
+    table{width:100%;border-collapse:collapse;font-size:.86rem}thead th{background:#f8fafc;text-align:left;padding:.7rem 1rem;font-size:.7rem;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border)}
+    tbody td{padding:.75rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}tbody tr:hover{background:#f8fafc}
+    .badge{display:inline-flex;padding:.2rem .6rem;border-radius:99px;font-size:.72rem;font-weight:600}.badge-success{background:var(--success-bg);color:var(--success)}.badge-warning{background:var(--warning-bg);color:var(--warning)}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;justify-content:center;padding:.6rem 1.1rem;border-radius:8px;font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:.15s;font-family:inherit}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover)}.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn-danger{background:var(--danger-bg);color:var(--danger)}.btn-sm{padding:.35rem .7rem;font-size:.78rem}
     .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.form-group{display:flex;flex-direction:column;gap:.35rem}.form-group.full{grid-column:1/-1}
-    .form-group label{font-size:.78rem;font-weight:600;color:var(--text)}.form-group label .req{color:var(--danger)}
-    .form-group input,.form-group select{padding:.6rem .75rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;font-family:inherit;background:#fff;color:var(--text);transition:.15s}
-    .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.12)}
-    .form-section-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin:1.5rem 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}.form-section-title:first-child{margin-top:0}
+    .form-group label{font-size:.78rem;font-weight:600}.form-group input,.form-group select{padding:.6rem .75rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;font-family:inherit}
     .form-actions{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
-    
-    /* TOAST */
+    .modal{position:fixed;inset:0;background:rgba(11,31,58,.6);display:none;align-items:center;justify-content:center;padding:2rem;z-index:100;overflow-y:auto}
+    .modal.active{display:flex}.modal-content{background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);max-width:500px;width:100%;padding:1.5rem}
+    .modal-content.grande{max-width:800px}
     .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.9rem 1.25rem;border-radius:10px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.65rem;font-size:.85rem;font-weight:500;transform:translateY(120%);transition:.3s;z-index:200}
-    .toast.show{transform:translateY(0)}.toast .ico{width:26px;height:26px;border-radius:50%;background:var(--success);display:grid;place-items:center;flex-shrink:0;font-size:.8rem}
+    .toast.show{transform:translateY(0)}.toast .ico{width:26px;height:26px;border-radius:50%;background:var(--success);display:grid;place-items:center}
+    /* Estilos para constancia */
+    .constancia{border:2px solid var(--navy);padding:2rem;position:relative;background:#fff;text-align:center;font-family:serif}
+    .constancia h2{font-size:1.2rem;color:var(--navy);margin-bottom:1rem}
+    .constancia p{font-size:1rem;margin-bottom:1rem;line-height:1.6}
+    @media print{.sidebar,.topbar,.no-print,.toast{display:none!important}.modal{position:static;background:#fff;display:block!important;padding:0}.modal-content{box-shadow:none;padding:0;max-width:100%}.constancia{border:none}}
 </style>
 </head>
 <body>
 
-<!-- ==================== SIDEBAR ==================== -->
 <aside class="sidebar">
     <div class="brand">
-        <div class="brand-logo">IE</div>
-        <div class="brand-text"><h1>I.E. San Martín</h1><p>SIGEM · Matrícula</p></div>
+        <div class="brand-logo" id="sidebarLogo">IE</div>
+        <div class="brand-text"><h1 id="sidebarNombre">Cargando...</h1><p>SIGEM · Matrícula</p></div>
     </div>
     <nav class="nav">
         <div class="nav-label">Principal</div>
-        <div class="nav-item active" data-view="dashboard">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-            Dashboard
-        </div>
-        <div class="nav-item" data-view="solicitud">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
-            Solicitud de Vacante
-        </div>
-        <div class="nav-item" data-view="matricula">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            Matrícula (Reservados)
-        </div>
-        <div class="nav-item" data-view="registrados">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
-            Lista de Registrados
-        </div>
-        
+        <div class="nav-item active" data-view="dashboard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</div>
+        <div class="nav-item" data-view="solicitud"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>Solicitud de Vacante</div>
+        <div class="nav-item" data-view="matricula"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Matrícula</div>
+        <div class="nav-item" data-view="registrados"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Lista de Registrados</div>
         <div class="nav-label">Administración</div>
-        <div class="nav-item" data-view="configuracion">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Configuración
-        </div>
+        <div class="nav-item" data-view="configuracion"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</div>
     </nav>
-    <div class="sidebar-footer">© 2026 SIGEM · v3.0</div>
+    <div class="sidebar-footer">© 2026 SIGEM · v4.0</div>
 </aside>
 
-<!-- ==================== MAIN ==================== -->
 <div class="main">
     <header class="topbar">
-        <div class="topbar-title" id="topbarTitle">Dashboard<small>Resumen general de vacantes y matrícula</small></div>
-        <div class="topbar-user"><div class="avatar">AD</div><div class="user-info"><strong>Admin. Matrícula</strong><small>Administrador</small></div></div>
+        <div class="topbar-title" id="topbarTitle">Dashboard<small>Resumen general</small></div>
+        <div class="topbar-user"><div class="avatar">AD</div><div class="user-info"><strong>Admin</strong><small>Director</small></div></div>
     </header>
 
     <div class="content">
-        <!-- VISTA 1: DASHBOARD -->
+        <!-- DASHBOARD -->
         <section class="view active" id="view-dashboard">
-            <div class="page-header"><div><h2>Panel de Control</h2><p>Estado consolidado de vacantes y reservas</p></div></div>
+            <div class="page-header"><div><h2>Panel de Control</h2><p>Estado de vacantes por sección</p></div></div>
             <div class="panel">
-                <div class="panel-header"><div><h3>Detalle de vacantes</h3><p>Cupos totales, reservados y matriculados</p></div></div>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Nivel</th><th>Grado</th><th>Sección</th><th>Meta</th><th>Matriculados</th><th>Reservados</th><th>Disponibles</th><th>Estado</th></tr></thead>
+                        <thead><tr><th>Nivel</th><th>Grado</th><th>Sección</th><th>Meta</th><th>Matriculados</th><th>Reservados</th><th>Disponibles</th></tr></thead>
                         <tbody id="tbody-dashboard"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- VISTA 2: SOLICITUD DE VACANTE (RESERVA) -->
+        <!-- SOLICITUD -->
         <section class="view" id="view-solicitud">
-            <div class="page-header"><div><h2>Solicitud de Vacante</h2><p>Registra al estudiante. El cupo pasará a estado "Reservado".</p></div></div>
+            <div class="page-header"><div><h2>Solicitud de Vacante</h2><p>Registra los datos. El sistema reservará el cupo automáticamente.</p></div></div>
             <div class="panel">
                 <div class="panel-body">
                     <div class="form-grid">
-                        <div class="form-group"><label>DNI del Estudiante <span class="req">*</span></label><input type="text" id="s_dni" placeholder="8 dígitos" maxlength="8"></div>
+                        <div class="form-group"><label>DNI <span class="req">*</span></label><input type="text" id="s_dni" maxlength="8"></div>
                         <div class="form-group"><label>Nombres <span class="req">*</span></label><input type="text" id="s_nombres"></div>
                         <div class="form-group"><label>Apellidos <span class="req">*</span></label><input type="text" id="s_apellidos"></div>
-                        <div class="form-group"><label>Teléfono del Apoderado <span class="req">*</span></label><input type="text" id="s_telefono"></div>
+                        <div class="form-group"><label>Teléfono <span class="req">*</span></label><input type="text" id="s_telefono"></div>
+                        <div class="form-group"><label>Nombre del Apoderado <span class="req">*</span></label><input type="text" id="s_apoderado"></div>
                     </div>
-                    <div class="form-section-title">Asignación de Vacante</div>
-                    <div class="form-grid">
-                        <div class="form-group full">
-                            <label>Seleccione Nivel, Grado y Sección <span class="req">*</span></label>
-                            <select id="s_vacante_id">
-                                <option value="">Cargando secciones disponibles...</option>
-                            </select>
-                        </div>
+                    <div style="margin-top:1rem" class="form-group">
+                        <label>Grado al que postula <span class="req">*</span></label>
+                        <select id="s_grado">
+                            <option value="">Seleccione un grado...</option>
+                            <!-- Se llena dinámicamente -->
+                        </select>
                     </div>
-                    <div class="form-actions">
-                        <button class="btn btn-primary" onclick="registrarSolicitud()">Reservar Vacante</button>
-                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" onclick="registrarSolicitud()">Registrar y Reservar Cupo</button></div>
                 </div>
             </div>
         </section>
 
-        <!-- VISTA 3: MATRÍCULA (APROBAR/RECHAZAR RESERVADOS) -->
+        <!-- MATRÍCULA (RESERVADOS) -->
         <section class="view" id="view-matricula">
-            <div class="page-header"><div><h2>Lista de Reservados</h2><p>Aprueba para matricular oficialmente o rechaza para liberar el cupo.</p></div></div>
+            <div class="page-header"><div><h2>Matrícula</h2><p>Seleccione la sección definitiva para oficializar la matrícula.</p></div></div>
             <div class="panel">
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Nombres</th><th>Apellidos</th><th>Nivel</th><th>Grado</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+                        <thead><tr><th>DNI</th><th>Apellidos y Nombres</th><th>Grado</th><th>Fecha Solicitud</th><th>Acciones</th></tr></thead>
                         <tbody id="tbody-reservados"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- VISTA 4: LISTA DE REGISTRADOS (MATRICULADOS) -->
+        <!-- REGISTRADOS -->
         <section class="view" id="view-registrados">
-            <div class="page-header"><div><h2>Alumnos Matriculados</h2><p>Lista oficial de estudiantes matriculados en la institución</p></div></div>
+            <div class="page-header"><div><h2>Lista de Registrados</h2><p>Alumnos oficialmente matriculados</p></div></div>
             <div class="panel">
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Nombres</th><th>Apellidos</th><th>Nivel</th><th>Grado</th><th>Teléfono</th></tr></thead>
+                        <thead><tr><th>DNI</th><th>Apellidos y Nombres</th><th>Nivel / Grado</th><th>Sección</th><th>Teléfono</th><th>F. Matrícula</th></tr></thead>
                         <tbody id="tbody-registrados"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- VISTA 5: CONFIGURACIÓN -->
+        <!-- CONFIGURACIÓN -->
         <section class="view" id="view-configuracion">
-            <div class="page-header"><div><h2>Configuración</h2><p>Administra la creación de niveles, grados y secciones con sus cupos.</p></div></div>
+            <div class="page-header"><div><h2>Configuración</h2><p>Datos de la institución y gestión de secciones</p></div></div>
+            
             <div class="panel">
-                <div class="panel-header"><div><h3>Crear Nueva Sección</h3></div></div>
+                <div class="panel-header"><h3>Datos de la I.E.</h3></div>
+                <div class="panel-body">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nombre de la Institución Educativa</label><input type="text" id="c_nombre_ie"></div>
+                        <div class="form-group"><label>URL del Logo (Opcional)</label><input type="text" id="c_logo_url" placeholder="https://ejemplo.com/logo.png"></div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" onclick="guardarConfigIE()">Guardar Datos de I.E.</button></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Crear Nueva Sección</h3></div>
                 <div class="panel-body">
                     <div class="form-grid">
                         <div class="form-group"><label>Nivel</label><select id="c_nivel"><option>Primaria</option><option>Secundaria</option></select></div>
                         <div class="form-group"><label>Grado</label><input type="text" id="c_grado" placeholder="Ej: 1°"></div>
                         <div class="form-group"><label>Sección</label><input type="text" id="c_seccion" placeholder="Ej: A"></div>
-                        <div class="form-group"><label>Meta de Atención (Cupos)</label><input type="number" id="c_meta" value="30"></div>
+                        <div class="form-group"><label>Meta de Atención</label><input type="number" id="c_meta" value="30"></div>
                     </div>
                     <div class="form-actions"><button class="btn btn-primary" onclick="crearSeccion()">Agregar Sección</button></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Secciones Existentes (Editar Vacantes)</h3></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Nivel</th><th>Grado</th><th>Sección</th><th>Meta de Atención</th><th>Acción</th></tr></thead>
+                        <tbody id="tbody-secciones"></tbody>
+                    </table>
                 </div>
             </div>
         </section>
     </div>
 </div>
 
-<!-- TOAST -->
+<!-- MODAL MATRICULAR -->
+<div class="modal" id="modalMatricular">
+    <div class="modal-content">
+        <h3 style="color:var(--navy);margin-bottom:1rem">Seleccionar Sección Definitiva</h3>
+        <input type="hidden" id="m_id_solicitud">
+        <div class="form-group">
+            <label>Seleccione la sección con cupo disponible:</label>
+            <select id="m_seccion_select"></select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.5rem">
+            <button class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+            <button class="btn btn-primary" onclick="confirmarMatricula()">Confirmar Matrícula</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONSTANCIA -->
+<div class="modal" id="modalConstancia">
+    <div class="modal-content grande">
+        <div class="no-print" style="text-align:right;margin-bottom:1rem">
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modalConstancia').classList.remove('active')">Cerrar</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">Imprimir Constancia</button>
+        </div>
+        <div class="constancia">
+            <h2 id="const_ie">INSTITUCIÓN EDUCATIVA</h2>
+            <p><strong>CONSTANCIA DE RESERVA DE VACANTE</strong></p>
+            <br>
+            <p style="text-align:justify">Se hace constar que el/la estudiante <strong id="const_nombre"></strong>, con DNI <strong id="const_dni"></strong>, ha registrado su solicitud de vacante para el <strong id="const_grado"></strong>, quedando su cupo <strong>RESERVADO</strong> en nuestra institución.</p>
+            <br>
+            <p style="text-align:justify">Apoderado: <strong id="const_apoderado"></strong> - Teléfono: <strong id="const_telefono"></strong></p>
+            <br><br><br>
+            <p>_______________________________<br>Dirección de la I.E.</p>
+        </div>
+    </div>
+</div>
+
 <div class="toast" id="toast"><div class="ico">✓</div><span id="toastMsg"></span></div>
 
 <script>
-    // URL de tu Backend en Render
     const API_BASE_URL = 'https://api-matricula-buy1.onrender.com/api';
+    let configActual = { nombre_ie: '', logo_url: '' };
 
-    const viewTitles = { 
-        dashboard: ['Dashboard','Resumen general'], 
-        solicitud: ['Solicitud de Vacante','Reserva de cupos'], 
-        matricula: ['Matrícula','Lista de reservados'], 
-        registrados: ['Lista de Registrados','Alumnos oficiales'], 
-        configuracion: ['Configuración','Gestión de secciones'] 
-    };
+    const viewTitles = { dashboard: ['Dashboard','Resumen'], solicitud: ['Solicitud','Reserva de cupos'], matricula: ['Matrícula','Asignar sección'], registrados: ['Registrados','Alumnos oficiales'], configuracion: ['Configuración','Sistema'] };
 
-    // Navegación
     document.querySelectorAll('.nav-item').forEach(item=>{
         item.addEventListener('click',()=>{
             document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -227,13 +230,13 @@
             document.getElementById('topbarTitle').innerHTML = viewTitles[view][0] + '<small>'+viewTitles[view][1]+'</small>';
             
             if(view === 'dashboard') cargarVacantes();
-            if(view === 'solicitud') cargarSelectVacantes();
+            if(view === 'solicitud') cargarSelectGrados();
             if(view === 'matricula') cargarReservados();
             if(view === 'registrados') cargarRegistrados();
+            if(view === 'configuracion') cargarConfiguracion();
         });
     });
 
-    // Notificaciones
     function showToast(msg, type='ok'){
         const toast = document.getElementById('toast');
         document.getElementById('toastMsg').textContent = msg;
@@ -242,143 +245,189 @@
         setTimeout(()=>toast.classList.remove('show'), 3500);
     }
 
-    // 1. Cargar Dashboard
+    // Cargar datos de la I.E.
+    async function cargarConfigIE() {
+        try {
+            const res = await fetch(`${API_BASE_URL}/configuracion`);
+            configActual = await res.json();
+            document.getElementById('sidebarNombre').textContent = configActual.nombre_ie;
+            if(configActual.logo_url) {
+                document.getElementById('sidebarLogo').innerHTML = `<img src="${configActual.logo_url}">`;
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    // 1. Dashboard
     async function cargarVacantes() {
-        try {
-            const res = await fetch(`${API_BASE_URL}/vacantes`);
-            const vacantes = await res.json();
-            const tbody = document.getElementById('tbody-dashboard');
-            tbody.innerHTML = '';
-            vacantes.forEach(v => {
-                const disp = v.disponibles;
-                const badge = disp > 0 ? 'success' : 'danger';
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${v.nivel}</td><td>${v.grado}</td><td>${v.seccion}</td>
-                        <td>${v.meta_atencion}</td>
-                        <td>${v.matriculados}</td>
-                        <td><span class="badge badge-warning">${v.reservados}</span></td>
-                        <td><strong>${disp}</strong></td>
-                        <td><span class="badge badge-${badge}">${disp > 0 ? 'Disponible' : 'Lleno'}</span></td>
-                    </tr>`;
-            });
-        } catch (error) { console.error(error); }
+        const res = await fetch(`${API_BASE_URL}/vacantes`);
+        const data = await res.json();
+        const tbody = document.getElementById('tbody-dashboard');
+        tbody.innerHTML = '';
+        data.forEach(v => {
+            tbody.innerHTML += `<tr><td>${v.nivel}</td><td>${v.grado}</td><td>${v.seccion}</td><td>${v.meta_atencion}</td><td>${v.matriculados}</td><td><span class="badge badge-warning">${v.reservados}</span></td><td><strong>${v.disponibles}</strong></td></tr>`;
+        });
     }
 
-    // 2. Cargar Select de Solicitud
-    async function cargarSelectVacantes() {
-        try {
-            const res = await fetch(`${API_BASE_URL}/vacantes`);
-            const vacantes = await res.json();
-            const select = document.getElementById('s_vacante_id');
-            select.innerHTML = '<option value="">Seleccione nivel, grado y sección...</option>';
-            vacantes.forEach(v => {
-                if(v.disponibles > 0) {
-                    select.innerHTML += `<option value="${v.id}" data-nivel="${v.nivel}" data-grado="${v.grado}" data-seccion="${v.seccion}">${v.nivel} - ${v.grado} "${v.seccion}" (${v.disponibles} cupos)</option>`;
-                }
-            });
-        } catch (error) { console.error(error); }
-    }
-
-    // 3. Registrar Solicitud (Reservar)
-    async function registrarSolicitud() {
-        const select = document.getElementById('s_vacante_id');
-        if(select.value === "") return showToast('Seleccione una sección válida', 'err');
+    // 2. Solicitudes (Cargar Grados para el select)
+    async function cargarSelectGrados() {
+        const res = await fetch(`${API_BASE_URL}/configuracion/secciones`);
+        const data = await res.json();
         
-        const opt = select.options[select.selectedIndex];
+        // Obtener grados únicos
+        const gradosUnicos = [...new Set(data.map(v => `${v.nivel} - ${v.grado}`))];
+        const select = document.getElementById('s_grado');
+        select.innerHTML = '<option value="">Seleccione un grado...</option>';
+        gradosUnicos.forEach(g => {
+            const [nivel, grado] = g.split(' - ');
+            select.innerHTML += `<option value="${nivel}|${grado}">${g}</option>`;
+        });
+    }
+
+    async function registrarSolicitud() {
+        const gradoVal = document.getElementById('s_grado').value;
+        if(!gradoVal) return showToast('Seleccione un grado', 'err');
+        const [nivel, grado] = gradoVal.split('|');
+
         const data = {
             dni: document.getElementById('s_dni').value,
             nombres: document.getElementById('s_nombres').value,
             apellidos: document.getElementById('s_apellidos').value,
             telefono: document.getElementById('s_telefono').value,
-            nivel: opt.dataset.nivel,
-            grado: opt.dataset.grado,
-            seccion: opt.dataset.seccion
+            apoderado: document.getElementById('s_apoderado').value,
+            nivel, grado
         };
 
-        if(!data.dni || !data.nombres || !data.telefono) return showToast('Complete todos los campos obligatorios', 'err');
+        if(!data.dni || !data.nombres || !data.apoderado) return showToast('Complete los datos', 'err');
 
-        try {
-            const res = await fetch(`${API_BASE_URL}/solicitudes`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            const result = await res.json();
+        const res = await fetch(`${API_BASE_URL}/solicitudes`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        
+        if(res.ok) {
+            showToast('Solicitud registrada. Cupo Reservado.');
+            // Llenar constancia
+            document.getElementById('const_ie').textContent = configActual.nombre_ie.toUpperCase();
+            document.getElementById('const_nombre').textContent = `${data.apellidos}, ${data.nombres}`;
+            document.getElementById('const_dni').textContent = data.dni;
+            document.getElementById('const_grado').textContent = `${nivel} - ${grado}`;
+            document.getElementById('const_apoderado').textContent = data.apoderado;
+            document.getElementById('const_telefono').textContent = data.telefono;
+            document.getElementById('modalConstancia').classList.add('active');
             
-            if (res.ok) {
-                showToast('Solicitud registrada. Cupo Reservado.');
-                document.getElementById('s_dni').value = '';
-                document.getElementById('s_nombres').value = '';
-                document.getElementById('s_apellidos').value = '';
-                document.getElementById('s_telefono').value = '';
-                cargarSelectVacantes();
-            } else { showToast(result.error || 'Error al registrar', 'err'); }
-        } catch (error) { showToast('Error de conexión con el servidor', 'err'); }
+            document.getElementById('s_dni').value = '';
+            document.getElementById('s_nombres').value = '';
+            document.getElementById('s_apellidos').value = '';
+        } else { showToast(result.error, 'err'); }
     }
 
-    // 4. Cargar Reservados (Módulo Matrícula)
+    // 3. Matrícula (Reservados)
     async function cargarReservados() {
-        try {
-            const res = await fetch(`${API_BASE_URL}/solicitudes/reservados`);
-            const data = await res.json();
-            const tbody = document.getElementById('tbody-reservados');
-            tbody.innerHTML = '';
-            
-            if(data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No hay solicitudes pendientes de matrícula</td></tr>';
-                return;
-            }
+        const res = await fetch(`${API_BASE_URL}/solicitudes/reservados`);
+        const data = await res.json();
+        const tbody = document.getElementById('tbody-reservados');
+        tbody.innerHTML = '';
+        if(data.length === 0) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">No hay reservas pendientes</td></tr>';
 
-            data.forEach(s => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${s.nombres}</strong></td><td>${s.apellidos}</td>
-                        <td>${s.nivel}</td><td>${s.grado} - ${s.seccion}</td><td>${s.telefono}</td>
-                        <td>
-                            <button class="btn btn-sm btn-primary" onclick="procesarMatricula(${s.id}, 'aprobar')">Matricular</button>
-                            <button class="btn btn-sm btn-danger" onclick="procesarMatricula(${s.id}, 'rechazar')">Rechazar</button>
-                        </td>
-                    </tr>`;
-            });
-        } catch (error) { console.error(error); }
+        data.forEach(s => {
+            const fecha = new Date(s.fecha_solicitud).toLocaleDateString('es-PE');
+            tbody.innerHTML += `
+                <tr>
+                    <td>${s.dni}</td>
+                    <td><strong>${s.apellidos}, ${s.nombres}</strong></td>
+                    <td>${s.nivel} - ${s.grado}</td>
+                    <td>${fecha}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="abrirModalMatricular(${s.id}, '${s.nivel}', '${s.grado}')">Matricular</button>
+                        <button class="btn btn-sm btn-danger" onclick="procesarMatricula(${s.id}, 'rechazar')">Rechazar</button>
+                    </td>
+                </tr>`;
+        });
     }
 
-    // 5. Aprobar o Rechazar Matrícula
-    async function procesarMatricula(id, accion) {
-        if(!confirm(`¿Estás seguro de ${accion} esta solicitud?`)) return;
-        try {
-            const res = await fetch(`${API_BASE_URL}/matriculas/${id}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ accion })
-            });
-            const result = await res.json();
-            if(res.ok) {
-                showToast(result.message);
-                cargarReservados();
-            } else { showToast(result.error, 'err'); }
-        } catch (error) { showToast('Error de conexión', 'err'); }
+    async function abrirModalMatricular(id, nivel, grado) {
+        document.getElementById('m_id_solicitud').value = id;
+        const res = await fetch(`${API_BASE_URL}/vacantes`);
+        const vacantes = await res.json();
+        const select = document.getElementById('m_seccion_select');
+        select.innerHTML = '<option value="">Seleccione sección...</option>';
+        
+        vacantes.filter(v => v.nivel === nivel && v.grado === grado && v.disponibles > 0).forEach(v => {
+            select.innerHTML += `<option value="${v.seccion}">${v.seccion} (${v.disponibles} cupos)</option>`;
+        });
+        
+        document.getElementById('modalMatricular').classList.add('active');
     }
 
-    // 6. Cargar Registrados (Oficiales)
+    function cerrarModal() { document.getElementById('modalMatricular').classList.remove('active'); }
+
+    async function confirmarMatricula() {
+        const id = document.getElementById('m_id_solicitud').value;
+        const seccion = document.getElementById('m_seccion_select').value;
+        if(!seccion) return showToast('Seleccione una sección', 'err');
+        procesarMatricula(id, 'aprobar', seccion);
+    }
+
+    async function procesarMatricula(id, accion, seccion = null) {
+        if(!confirm(`¿Confirma ${accion} esta solicitud?`)) return;
+        const res = await fetch(`${API_BASE_URL}/matriculas/${id}`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion, seccion })
+        });
+        const result = await res.json();
+        if(res.ok) {
+            showToast(result.message);
+            cerrarModal();
+            cargarReservados();
+        } else { showToast(result.error, 'err'); }
+    }
+
+    // 4. Registrados (Matriculados Oficiales)
     async function cargarRegistrados() {
-        try {
-            const res = await fetch(`${API_BASE_URL}/matriculas/registrados`);
-            const data = await res.json();
-            const tbody = document.getElementById('tbody-registrados');
-            tbody.innerHTML = '';
-            data.forEach(m => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${m.nombres}</strong></td><td>${m.apellidos}</td>
-                        <td>${m.nivel}</td><td>${m.grado}</td><td>${m.telefono}</td>
-                    </tr>`;
-            });
-        } catch (error) { console.error(error); }
+        const res = await fetch(`${API_BASE_URL}/matriculas/registrados`);
+        const data = await res.json();
+        const tbody = document.getElementById('tbody-registrados');
+        tbody.innerHTML = '';
+        data.forEach(m => {
+            const fecha = new Date(m.fecha_solicitud).toLocaleDateString('es-PE');
+            tbody.innerHTML += `<tr><td>${m.dni}</td><td><strong>${m.apellidos}, ${m.nombres}</strong></td><td>${m.nivel} - ${m.grado}</td><td>${m.seccion}</td><td>${m.telefono}</td><td>${fecha}</td></tr>`;
+        });
     }
 
-    // 7. Crear Sección (Configuración)
+    // 5. Configuración
+    async function cargarConfiguracion() {
+        // Datos de la I.E.
+        const resC = await fetch(`${API_BASE_URL}/configuracion`);
+        const config = await resC.json();
+        document.getElementById('c_nombre_ie').value = config.nombre_ie;
+        document.getElementById('c_logo_url').value = config.logo_url || '';
+
+        // Secciones
+        const resS = await fetch(`${API_BASE_URL}/configuracion/secciones`);
+        const secciones = await resS.json();
+        const tbody = document.getElementById('tbody-secciones');
+        tbody.innerHTML = '';
+        secciones.forEach(s => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${s.nivel}</td><td>${s.grado}</td><td>${s.seccion}</td>
+                    <td><input type="number" id="meta_${s.id}" value="${s.meta_atencion}" style="width:70px;padding:.3rem;border:1px solid #ccc;border-radius:4px;"></td>
+                    <td><button class="btn btn-sm btn-primary" onclick="editarMeta(${s.id})">Guardar</button></td>
+                </tr>`;
+        });
+    }
+
+    async function guardarConfigIE() {
+        const data = {
+            nombre_ie: document.getElementById('c_nombre_ie').value,
+            logo_url: document.getElementById('c_logo_url').value
+        };
+        await fetch(`${API_BASE_URL}/configuracion`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        showToast('Datos de I.E. guardados');
+        cargarConfigIE(); // Actualizar sidebar
+    }
+
     async function crearSeccion() {
         const data = {
             nivel: document.getElementById('c_nivel').value,
@@ -386,30 +435,24 @@
             seccion: document.getElementById('c_seccion').value,
             meta_atencion: document.getElementById('c_meta').value
         };
-        if(!data.grado || !data.seccion) return showToast('Complete Grado y Sección', 'err');
-        
-        try {
-            const res = await fetch(`${API_BASE_URL}/configuracion`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            // Aquí capturamos el error real del backend
-            const result = await res.json(); 
-            
-            if(res.ok) {
-                showToast('Sección creada exitosamente');
-                document.getElementById('c_grado').value = '';
-                document.getElementById('c_seccion').value = '';
-            } else { 
-                showToast(result.error || 'Error al crear la sección', 'err'); 
-            }
-        } catch (error) { 
-            showToast('Error de conexión', 'err'); 
-        }
+        const res = await fetch(`${API_BASE_URL}/configuracion/secciones`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        if(res.ok) { showToast('Sección creada'); cargarConfiguracion(); } 
+        else { showToast('Error al crear', 'err'); }
     }
+
+    async function editarMeta(id) {
+        const meta = document.getElementById(`meta_${id}`).value;
+        await fetch(`${API_BASE_URL}/configuracion/secciones/${id}`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ meta_atencion: meta })
+        });
+        showToast('Meta actualizada');
+    }
+
     // Inicializar
     document.addEventListener('DOMContentLoaded', () => {
+        cargarConfigIE();
         cargarVacantes();
     });
 </script>

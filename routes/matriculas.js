@@ -4,33 +4,39 @@ const pool = require('../db');
 
 // Aprobar o Rechazar una solicitud
 router.patch('/:id', async (req, res) => {
-  const { accion } = req.body; // 'aprobar' o 'rechazar'
+  const { accion, seccion } = req.body; // 'aprobar' (requiere seccion) o 'rechazar'
   const { id } = req.params;
   const client = await pool.connect();
 
   try {
     await client.query('BEGIN');
-    
-    const solicitudRes = await client.query('SELECT * FROM solicitudes WHERE id = $1', [id]);
-    const solicitud = solicitudRes.rows[0];
+    const solRes = await client.query('SELECT * FROM solicitudes WHERE id = $1', [id]);
+    const solicitud = solRes.rows[0];
     if (!solicitud) throw new Error('Solicitud no encontrada');
 
     if (accion === 'aprobar') {
-      // Cambiar estado a Matriculado
-      await client.query("UPDATE solicitudes SET estado = 'Matriculado' WHERE id = $1", [id]);
-      // Mover el cupo de reservado a matriculado
+      if (!seccion) throw new Error('Debe seleccionar una sección para matricular.');
+      
+      // Actualizar solicitud a Matriculado y asignar sección
+      await client.query("UPDATE solicitudes SET estado = 'Matriculado', seccion = $1 WHERE id = $2", [seccion, id]);
+      
+      // Quitar de reservados y sumar a matriculados en la sección exacta
       await client.query(
         'UPDATE vacantes SET reservados = reservados - 1, matriculados = matriculados + 1 WHERE nivel = $1 AND grado = $2 AND seccion = $3',
-        [solicitud.nivel, solicitud.grado, solicitud.seccion]
+        [solicitud.nivel, solicitud.grado, seccion]
       );
     } else if (accion === 'rechazar') {
-      // Cambiar estado a Rechazado
+      // Cambiar a Rechazado y devolver el cupo
       await client.query("UPDATE solicitudes SET estado = 'Rechazado' WHERE id = $1", [id]);
-      // Devolver el cupo (quitar de reservados)
-      await client.query(
-        'UPDATE vacantes SET reservados = reservados - 1 WHERE nivel = $1 AND grado = $2 AND seccion = $3',
-        [solicitud.nivel, solicitud.grado, solicitud.seccion]
+      
+      // Buscar en qué sección se había reservado para devolverlo
+      const vacanteRes = await client.query(
+        `SELECT id FROM vacantes WHERE nivel = $1 AND grado = $2 AND reservados > 0 LIMIT 1`,
+        [solicitud.nivel, solicitud.grado]
       );
+      if (vacanteRes.rows.length > 0) {
+        await client.query('UPDATE vacantes SET reservados = reservados - 1 WHERE id = $1', [vacanteRes.rows[0].id]);
+      }
     }
 
     await client.query('COMMIT');
@@ -43,10 +49,12 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
-// Lista de matriculados oficiales (Solo Nombres, Apellidos, Nivel, Grado, Teléfono)
+// Lista de matriculados oficiales (Lista de registrados)
 router.get('/registrados', async (req, res) => {
   try {
-    const result = await pool.query("SELECT nombres, apellidos, nivel, grado, telefono FROM solicitudes WHERE estado = 'Matriculado'");
+    const result = await pool.query(
+      "SELECT dni, nombres, apellidos, nivel, grado, seccion, telefono, fecha_solicitud FROM solicitudes WHERE estado = 'Matriculado' ORDER BY apellidos"
+    );
     res.json(result.rows);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
