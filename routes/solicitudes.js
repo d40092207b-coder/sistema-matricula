@@ -2,33 +2,57 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 
-router.get('/', async (req, res) => {
-  try {
-    const result = await pool.query('SELECT * FROM solicitudes ORDER BY fecha_solicitud DESC');
-    res.json(result.rows);
-  } catch (err) { res.status(500).json({ error: err.message }); }
-});
-
+// Registrar una solicitud (Reserva el cupo)
 router.post('/', async (req, res) => {
-  const { dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni } = req.body;
+  const { dni, nombres, apellidos, telefono, nivel, grado, seccion } = req.body;
+  const client = await pool.connect();
+
   try {
-    const result = await pool.query(
-      `INSERT INTO solicitudes (dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni) 
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
-      [dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni]
+    await client.query('BEGIN');
+
+    // 1. Buscar la vacante exacta
+    const vacRes = await client.query(
+      'SELECT * FROM vacantes WHERE nivel = $1 AND grado = $2 AND seccion = $3 FOR UPDATE',
+      [nivel, grado, seccion]
     );
-    res.status(201).json({ message: 'Solicitud registrada', id: result.rows[0].id });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+    const vacante = vacRes.rows[0];
+
+    if (!vacante) throw new Error('La sección seleccionada no existe.');
+    
+    const disponibles = vacante.meta_atencion - vacante.matriculados - vacante.reservados;
+    if (disponibles <= 0) throw new Error('No hay vacantes disponibles en esta sección.');
+
+    // 2. Crear la solicitud
+    await client.query(
+      `INSERT INTO solicitudes (dni, nombres, apellidos, telefono, nivel, grado, seccion) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [dni, nombres, apellidos, telefono, nivel, grado, seccion]
+    );
+
+    // 3. Aumentar el contador de reservados
+    await client.query(
+      'UPDATE vacantes SET reservados = reservados + 1 WHERE id = $1',
+      [vacante.id]
+    );
+
+    await client.query('COMMIT');
+    res.status(201).json({ message: 'Solicitud registrada y cupo reservado' });
+  } catch (err) {
+    await client.query('ROLLBACK');
+    res.status(400).json({ error: err.message });
+  } finally {
+    client.release();
+  }
 });
 
-router.patch('/:id', async (req, res) => {
-  const { estado } = req.body;
-  const { id } = req.params;
+// Obtener lista de reservados
+router.get('/reservados', async (req, res) => {
   try {
-    const result = await pool.query('UPDATE solicitudes SET estado = $1 WHERE id = $2', [estado, id]);
-    if (result.rowCount === 0) return res.status(404).json({ error: 'Solicitud no encontrada' });
-    res.json({ message: `Solicitud ${estado}` });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+    const result = await pool.query("SELECT * FROM solicitudes WHERE estado = 'Reservado' ORDER BY fecha_solicitud ASC");
+    res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 module.exports = router;
