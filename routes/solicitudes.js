@@ -1,40 +1,34 @@
-// routes/solicitudes.js
 const express = require('express');
 const router = express.Router();
-const db = require('../db');
+const pool = require('../db');
 
-// GET todas las solicitudes
-router.get('/', (req, res) => {
-  const solicitudes = db.prepare('SELECT * FROM solicitudes ORDER BY fecha_solicitud DESC').all();
-  res.json(solicitudes);
+router.get('/', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM solicitudes ORDER BY fecha_solicitud DESC');
+    res.json(result.rows);
+  } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST crear una nueva solicitud
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   const { dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni } = req.body;
   try {
-    const info = db.prepare(`
-      INSERT INTO solicitudes (dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).run(dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni);
-    res.status(201).json({ message: 'Solicitud registrada', id: info.lastInsertRowid });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+    const result = await pool.query(
+      `INSERT INTO solicitudes (dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+      [dni, nombres, apellidos, nivel, grado, apoderado_nombres, apoderado_dni]
+    );
+    res.status(201).json({ message: 'Solicitud registrada', id: result.rows[0].id });
+  } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// PATCH aprobar o rechazar una solicitud
-router.patch('/:id', (req, res) => {
-  const { estado } = req.body; // 'aprobada' o 'rechazada'
+router.patch('/:id', async (req, res) => {
+  const { estado } = req.body;
   const { id } = req.params;
   try {
-    const stmt = db.prepare('UPDATE solicitudes SET estado = ? WHERE id = ?');
-    const result = stmt.run(estado, id);
-    if (result.changes === 0) return res.status(404).json({ error: 'Solicitud no encontrada' });
+    const result = await pool.query('UPDATE solicitudes SET estado = $1 WHERE id = $2', [estado, id]);
+    if (result.rowCount === 0) return res.status(404).json({ error: 'Solicitud no encontrada' });
     res.json({ message: `Solicitud ${estado}` });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+  } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
 module.exports = router;
