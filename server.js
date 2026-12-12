@@ -14,7 +14,11 @@ app.use(express.json()); // Para leer JSON en el body
 // Por ahora, para desarrollo local, permitimos todos los orígenes.
 // Cambiaremos esto en el Paso 5.
 app.use(cors({
-  origin: '*', // En producción, cámbialo a 'https://tu-usuario.github.io'
+origin: [
+    'https://d40092207b-coder.github.io', // Tu página en GitHub Pages
+    'http://localhost:3000',               // Para pruebas locales
+    'http://127.0.0.1:5500'                // Por si usas Live Server en VS Code
+  ]
 }));
 
 // Ruta de prueba
