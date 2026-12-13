@@ -36,14 +36,21 @@
     .form-actions{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
     .modal{position:fixed;inset:0;background:rgba(11,31,58,.6);display:none;align-items:center;justify-content:center;padding:2rem;z-index:100;overflow-y:auto}
     .modal.active{display:flex}.modal-content{background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);max-width:500px;width:100%;padding:1.5rem}
-    .modal-content.grande{max-width:800px}
+    .modal-content.grande{max-width:850px}
     .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.9rem 1.25rem;border-radius:10px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.65rem;font-size:.85rem;font-weight:500;transform:translateY(120%);transition:.3s;z-index:200}
     .toast.show{transform:translateY(0)}.toast .ico{width:26px;height:26px;border-radius:50%;background:var(--success);display:grid;place-items:center}
-    /* Estilos para constancia */
-    .constancia{border:2px solid var(--navy);padding:2rem;position:relative;background:#fff;text-align:center;font-family:serif}
-    .constancia h2{font-size:1.2rem;color:var(--navy);margin-bottom:1rem}
-    .constancia p{font-size:1rem;margin-bottom:1rem;line-height:1.6}
-    @media print{.sidebar,.topbar,.no-print,.toast{display:none!important}.modal{position:static;background:#fff;display:block!important;padding:0}.modal-content{box-shadow:none;padding:0;max-width:100%}.constancia{border:none}}
+    
+    /* ESTILOS EXACTOS DE LA CONSTANCIA (Según PDF) */
+    .constancia-doc{border:2px solid #000;padding:2rem;background:#fff;color:#000;font-family:'Arial',sans-serif;font-size:12px;line-height:1.4}
+    .constancia-doc h2{text-align:center;font-size:16px;font-weight:bold;margin-bottom:1.5rem;text-transform:uppercase}
+    .tabla-doc{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+    .tabla-doc td, .tabla-doc th{border:1px solid #000;padding:6px 10px;text-align:left}
+    .tabla-doc th{font-weight:bold;text-transform:uppercase;background:#f0f0f0;font-size:11px;width:15%}
+    .tabla-doc td{font-weight:normal}
+    .firmas-doc{display:flex;justify-content:center;margin-top:4rem;text-align:center}
+    .firma-linea{width:250px;border-top:1px solid #000;padding-top:.5rem;margin-top:3rem}
+    
+    @media print{.sidebar,.topbar,.no-print,.toast{display:none!important}.modal{position:static;background:#fff;display:block!important;padding:0;overflow:visible}.modal-content{box-shadow:none;padding:0;max-width:100%}.constancia-doc{border:none;padding:0}}
 </style>
 </head>
 <body>
@@ -62,7 +69,7 @@
         <div class="nav-label">Administración</div>
         <div class="nav-item" data-view="configuracion"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</div>
     </nav>
-    <div class="sidebar-footer">© 2026 SIGEM · v4.0</div>
+    <div class="sidebar-footer">© 2026 SIGEM · v4.1</div>
 </aside>
 
 <div class="main">
@@ -101,7 +108,6 @@
                         <label>Grado al que postula <span class="req">*</span></label>
                         <select id="s_grado">
                             <option value="">Seleccione un grado...</option>
-                            <!-- Se llena dinámicamente -->
                         </select>
                     </div>
                     <div class="form-actions"><button class="btn btn-primary" onclick="registrarSolicitud()">Registrar y Reservar Cupo</button></div>
@@ -144,6 +150,8 @@
                 <div class="panel-body">
                     <div class="form-grid">
                         <div class="form-group"><label>Nombre de la Institución Educativa</label><input type="text" id="c_nombre_ie"></div>
+                        <div class="form-group"><label>Cód. Modular Primaria</label><input type="text" id="c_codigo_modular_primaria" placeholder="Ej: 0361469"></div>
+                        <div class="form-group"><label>Cód. Modular Secundaria</label><input type="text" id="c_codigo_modular_secundaria" placeholder="Ej: 0686568"></div>
                         <div class="form-group"><label>URL del Logo (Opcional)</label><input type="text" id="c_logo_url" placeholder="https://ejemplo.com/logo.png"></div>
                     </div>
                     <div class="form-actions"><button class="btn btn-primary" onclick="guardarConfigIE()">Guardar Datos de I.E.</button></div>
@@ -192,22 +200,53 @@
     </div>
 </div>
 
-<!-- MODAL CONSTANCIA -->
+<!-- MODAL CONSTANCIA (DISEÑO DEL PDF) -->
 <div class="modal" id="modalConstancia">
     <div class="modal-content grande">
         <div class="no-print" style="text-align:right;margin-bottom:1rem">
             <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modalConstancia').classList.remove('active')">Cerrar</button>
             <button class="btn btn-primary btn-sm" onclick="window.print()">Imprimir Constancia</button>
         </div>
-        <div class="constancia">
-            <h2 id="const_ie">INSTITUCIÓN EDUCATIVA</h2>
-            <p><strong>CONSTANCIA DE RESERVA DE VACANTE</strong></p>
-            <br>
-            <p style="text-align:justify">Se hace constar que el/la estudiante <strong id="const_nombre"></strong>, con DNI <strong id="const_dni"></strong>, ha registrado su solicitud de vacante para el <strong id="const_grado"></strong>, quedando su cupo <strong>RESERVADO</strong> en nuestra institución.</p>
-            <br>
-            <p style="text-align:justify">Apoderado: <strong id="const_apoderado"></strong> - Teléfono: <strong id="const_telefono"></strong></p>
-            <br><br><br>
-            <p>_______________________________<br>Dirección de la I.E.</p>
+        <div class="constancia-doc">
+            <h2>CONSTANCIA DE VACANCIA 2026</h2>
+            
+            <table class="tabla-doc">
+                <tr>
+                    <th>ESTUDIANTE</th>
+                    <td id="const_dni" style="width:20%"></td>
+                    <td id="const_nombre" colspan="3"></td>
+                </tr>
+                <tr>
+                    <th>INSTITUCIÓN EDUCATIVA</th>
+                    <td id="const_codigo_modular"></td>
+                    <td id="const_ie" colspan="3"></td>
+                </tr>
+                <tr>
+                    <th>NIVEL EDUCATIVO</th>
+                    <td id="const_nivel"></td>
+                    <th>GRADO EDUCATIVO</th>
+                    <td id="const_grado"></td>
+                </tr>
+                <tr>
+                    <th>SECCIÓN</th>
+                    <td></td> <!-- Se deja en blanco como en el PDF -->
+                    <th>TURNO</th>
+                    <td>TARDE</td> <!-- Valor fijo por defecto, se puede hacer configurable a futuro -->
+                </tr>
+                <tr>
+                    <th>REPRESENTANTE LEGAL</th>
+                    <td id="const_apoderado" colspan="3"></td>
+                </tr>
+            </table>
+
+            <div class="firmas-doc">
+                <div>
+                    <div class="firma-linea">
+                        Director(a) / Sub Director(a)<br>
+                        Firma - Post Firma y Sello
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -216,7 +255,7 @@
 
 <script>
     const API_BASE_URL = 'https://api-matricula-buy1.onrender.com/api';
-    let configActual = { nombre_ie: '', logo_url: '' };
+    let configActual = { nombre_ie: '', logo_url: '', codigo_modular: '' };
 
     const viewTitles = { dashboard: ['Dashboard','Resumen'], solicitud: ['Solicitud','Reserva de cupos'], matricula: ['Matrícula','Asignar sección'], registrados: ['Registrados','Alumnos oficiales'], configuracion: ['Configuración','Sistema'] };
 
@@ -242,7 +281,7 @@
         document.getElementById('toastMsg').textContent = msg;
         toast.style.background = type === 'ok' ? 'var(--navy)' : 'var(--danger)';
         toast.classList.add('show');
-        setTimeout(()=>toast.classList.remove('show'), 3500);
+        setTimeout(()=>toast.classList.remove('show'), 4000);
     }
 
     // Cargar datos de la I.E.
@@ -268,18 +307,16 @@
         });
     }
 
-    // 2. Solicitudes (Cargar Grados para el select)
+    // 2. Solicitudes (Cargar Grados)
     async function cargarSelectGrados() {
         const res = await fetch(`${API_BASE_URL}/configuracion/secciones`);
         const data = await res.json();
-        
-        // Obtener grados únicos
-        const gradosUnicos = [...new Set(data.map(v => `${v.nivel} - ${v.grado}`))];
+        const gradosUnicos = [...new Set(data.map(v => `${v.nivel}|${v.grado}`))];
         const select = document.getElementById('s_grado');
         select.innerHTML = '<option value="">Seleccione un grado...</option>';
         gradosUnicos.forEach(g => {
-            const [nivel, grado] = g.split(' - ');
-            select.innerHTML += `<option value="${nivel}|${grado}">${g}</option>`;
+            const [nivel, grado] = g.split('|');
+            select.innerHTML += `<option value="${g}">${nivel} - ${grado}</option>`;
         });
     }
 
@@ -289,15 +326,17 @@
         const [nivel, grado] = gradoVal.split('|');
 
         const data = {
-            dni: document.getElementById('s_dni').value,
-            nombres: document.getElementById('s_nombres').value,
-            apellidos: document.getElementById('s_apellidos').value,
-            telefono: document.getElementById('s_telefono').value,
-            apoderado: document.getElementById('s_apoderado').value,
+            dni: document.getElementById('s_dni').value.trim(),
+            nombres: document.getElementById('s_nombres').value.trim(),
+            apellidos: document.getElementById('s_apellidos').value.trim(),
+            telefono: document.getElementById('s_telefono').value.trim(),
+            apoderado: document.getElementById('s_apoderado').value.trim(),
             nivel, grado
         };
 
-        if(!data.dni || !data.nombres || !data.apoderado) return showToast('Complete los datos', 'err');
+        if(!data.dni || !data.nombres || !data.apellidos || !data.telefono || !data.apoderado) {
+            return showToast('Complete todos los campos obligatorios', 'err');
+        }
 
         const res = await fetch(`${API_BASE_URL}/solicitudes`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
@@ -306,19 +345,32 @@
         
         if(res.ok) {
             showToast('Solicitud registrada. Cupo Reservado.');
-            // Llenar constancia
-            document.getElementById('const_ie').textContent = configActual.nombre_ie.toUpperCase();
-            document.getElementById('const_nombre').textContent = `${data.apellidos}, ${data.nombres}`;
+            
+            // Llenar constancia exacta (PDF)
             document.getElementById('const_dni').textContent = data.dni;
-            document.getElementById('const_grado').textContent = `${nivel} - ${grado}`;
-            document.getElementById('const_apoderado').textContent = data.apoderado;
-            document.getElementById('const_telefono').textContent = data.telefono;
+            document.getElementById('const_nombre').textContent = `${data.apellidos.toUpperCase()}, ${data.nombres.toUpperCase()}`;
+            const codigoModal = nivel === 'Primaria' ? configActual.codigo_modular_primaria : configActual.codigo_modular_secundaria;
+            document.getElementById('const_codigo_modular').textContent = codigoModal || 'No asignado';
+
+            document.getElementById('const_ie').textContent = configActual.nombre_ie.toUpperCase();
+            document.getElementById('const_nivel').textContent = nivel;
+            document.getElementById('const_grado').textContent = grado;
+            document.getElementById('const_apoderado').textContent = data.apoderado.toUpperCase();
+            
             document.getElementById('modalConstancia').classList.add('active');
             
+            // LIMPIAR CAMPOS (Requerimiento 1)
             document.getElementById('s_dni').value = '';
             document.getElementById('s_nombres').value = '';
             document.getElementById('s_apellidos').value = '';
-        } else { showToast(result.error, 'err'); }
+            document.getElementById('s_telefono').value = '';
+            document.getElementById('s_apoderado').value = '';
+            document.getElementById('s_grado').value = '';
+            
+        } else { 
+            // Aquí se mostrará el error de DNI duplicado (Requerimiento 2)
+            showToast(result.error || 'Error al registrar', 'err'); 
+        }
     }
 
     // 3. Matrícula (Reservados)
@@ -381,7 +433,7 @@
         } else { showToast(result.error, 'err'); }
     }
 
-    // 4. Registrados (Matriculados Oficiales)
+    // 4. Registrados
     async function cargarRegistrados() {
         const res = await fetch(`${API_BASE_URL}/matriculas/registrados`);
         const data = await res.json();
@@ -395,13 +447,13 @@
 
     // 5. Configuración
     async function cargarConfiguracion() {
-        // Datos de la I.E.
         const resC = await fetch(`${API_BASE_URL}/configuracion`);
         const config = await resC.json();
         document.getElementById('c_nombre_ie').value = config.nombre_ie;
+        document.getElementById('c_codigo_modular_primaria').value = config.codigo_modular_primaria || '';
+        document.getElementById('c_codigo_modular_secundaria').value = config.codigo_modular_secundaria || '';
         document.getElementById('c_logo_url').value = config.logo_url || '';
 
-        // Secciones
         const resS = await fetch(`${API_BASE_URL}/configuracion/secciones`);
         const secciones = await resS.json();
         const tbody = document.getElementById('tbody-secciones');
@@ -419,13 +471,15 @@
     async function guardarConfigIE() {
         const data = {
             nombre_ie: document.getElementById('c_nombre_ie').value,
+            codigo_modular_primaria: document.getElementById('c_codigo_modular_primaria').value,
+            codigo_modular_secundaria: document.getElementById('c_codigo_modular_secundaria').value,
             logo_url: document.getElementById('c_logo_url').value
         };
         await fetch(`${API_BASE_URL}/configuracion`, {
             method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
         });
         showToast('Datos de I.E. guardados');
-        cargarConfigIE(); // Actualizar sidebar
+        cargarConfigIE();
     }
 
     async function crearSeccion() {

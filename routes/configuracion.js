@@ -10,11 +10,14 @@ router.get('/', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// Actualizar datos de la I.E.
+// Actualizar datos de la I.E. (Ahora con dos códigos modulares)
 router.put('/', async (req, res) => {
-  const { nombre_ie, logo_url } = req.body;
+  const { nombre_ie, logo_url, codigo_modular_primaria, codigo_modular_secundaria } = req.body;
   try {
-    await pool.query('UPDATE config SET nombre_ie = $1, logo_url = $2 WHERE id = 1', [nombre_ie, logo_url]);
+    await pool.query(
+      'UPDATE config SET nombre_ie = $1, logo_url = $2, codigo_modular_primaria = $3, codigo_modular_secundaria = $4 WHERE id = 1', 
+      [nombre_ie, logo_url, codigo_modular_primaria, codigo_modular_secundaria]
+    );
     res.json({ message: 'Configuración guardada' });
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
@@ -41,7 +44,7 @@ router.put('/secciones/:id', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// Obtener todas las secciones (para el panel de configuración)
+// Obtener todas las secciones
 router.get('/secciones', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM vacantes ORDER BY nivel, grado, seccion');
